@@ -30,9 +30,9 @@ application and its Supabase integration.
 ==================================================
 3. PROJECT STRUCTURE
 ==================================================
-
 src/
   main.jsx
+  INBAF-main-listening-tts.jsx
   admin-redesign.css
   result-proportion-fix.css
   styles-edited-temp.css
@@ -45,6 +45,7 @@ public/
 index.html
 package.json
 package-lock.json
+.gitignore
 README.txt
 
 Application entry point:
@@ -69,7 +70,7 @@ src/lib/supabase.js
 2. Open the project directory in CMD or PowerShell.
 3. Install dependencies:
 
-   npm install
+   npm ci
 
 4. Create a local environment file named:
 
