@@ -3155,14 +3155,8 @@ return (
               alt="INBAF"
               className="dashboard-loading-logo"
             />
-			<div className="dashboard-loading-text">
-  Loading
-  <span className="dashboard-loading-dots">
-    <span>.</span>
-    <span>.</span>
-    <span>.</span>
-    <span>.</span>
-  </span>
+			<div className="dashboard-loading-bar">
+  <div className="dashboard-loading-progress"></div>
 </div>
           </div>
         </div>

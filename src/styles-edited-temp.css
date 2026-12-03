@@ -3904,51 +3904,31 @@ body:has(.result-layout) {
   animation: inbaf-logo-pulse 1.8s ease-in-out infinite;
 }
 
-.dashboard-loading-text {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #3978C5;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+.dashboard-loading-bar {
+  width: 170px;
+  height: 5px;
+  overflow: hidden;
+  background: #E8EEF3;
+  border-radius: 999px;
 }
 
-.dashboard-loading-dots {
-  display: inline-flex;
-  margin-left: 2px;
+.dashboard-loading-progress {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #3978C5 0%,
+    #20B6B0 100%
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: inbaf-gradient-progress 2s ease-out forwards;
 }
 
-.dashboard-loading-dots span {
-  opacity: 0.15;
-  animation: inbaf-dot-loading 1.2s infinite;
-}
-
-.dashboard-loading-dots span:nth-child(1) {
-  animation-delay: 0s;
-}
-
-.dashboard-loading-dots span:nth-child(2) {
-  animation-delay: 0.2s;
-}
-
-.dashboard-loading-dots span:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-.dashboard-loading-dots span:nth-child(4) {
-  animation-delay: 0.6s;
-}
-
-@keyframes inbaf-dot-loading {
-  0%, 20% {
-    opacity: 0.15;
-  }
-  40%, 70% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.15;
+@keyframes inbaf-gradient-progress {
+  to {
+    transform: scaleX(1);
   }
 }
 
