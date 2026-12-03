@@ -5784,62 +5784,57 @@ return (
 
         </div>
 
-        <div className="panel">
+        <div className="panel student-profile-panel">
 
-          <div className="panel-head">
-            <h3>Profil Mahasiswa</h3>
-
-            <button
-              onClick={() => navigate("profile")}
-            >
-              Edit Profil
-            </button>
-          </div>
-
-
-
-<div className="profile-summary">
-
-  <div className="profile-identity">
-
-    <div className="profile-avatar">
-      {session.name?.charAt(0)?.toUpperCase() || "M"}
+  <div className="panel-head">
+    <div>
+      <h3>Profil Mahasiswa</h3>
+      <span>Informasi akun dan identitas mahasiswa</span>
     </div>
 
+    <button onClick={() => navigate("profile")}>
+      Edit Profil
+    </button>
+  </div>
 
-<div className="profile-identity-info">
-  <b>{session.name}</b>
-  <span className="profile-email-label">Email</span>
-  <span>{session.email}</span>
-</div>
+  <div className="profile-summary">
 
+    <div className="profile-identity">
+
+      <div className="profile-avatar">
+        {session.name?.charAt(0)?.toUpperCase() || "M"}
+      </div>
+
+      <div className="profile-identity-info">
+        <b>{session.name}</b>
+        <span className="profile-email-label">Email</span>
+        <span>{session.email}</span>
+        <span className="profile-role">Mahasiswa</span>
+      </div>
+
+    </div>
+
+    <div className="profile-academic">
+
+      <div className="profile-academic-item">
+        <span>ASAL NEGARA</span>
+        <strong>{session.country || "Belum diisi"}</strong>
+      </div>
+
+      <div className="profile-academic-item">
+        <span>UNIVERSITAS / INSTITUSI</span>
+        <strong>{session.university || "Belum diisi"}</strong>
+      </div>
+
+    </div>
 
   </div>
 
-
-<div className="profile-academic">
-
-    <div className="profile-academic-item">
-    <span>Asal Negara</span>
-    <strong>{session.country || "Belum diisi"}</strong>
-  </div>
-
-  <div className="profile-academic-item">
-    <span>Nama Universitas / Institusi</span>
-    <strong>{session.university || "Belum diisi"}</strong>
   </div>
 
 </div>
 
-</div>
-
-</div>
-
-</div>
-
-
-
-      {/* RIWAYAT ASESMEN */}
+{/* RIWAYAT ASESMEN */}
       {studentResults.length > 0 && (
         <div className="panel history">
 
