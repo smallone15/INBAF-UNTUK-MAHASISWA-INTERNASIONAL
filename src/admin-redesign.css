@@ -1,0 +1,1103 @@
+
+/* =====================================================
+   INBAF ADMIN REDESIGN
+   Tahap 1: Sidebar dan kerangka layout
+   Scope: Admin Dashboard saja
+   ===================================================== */
+
+.admin-dashboard {
+  width: 100%;
+  max-width: 1600px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 28px 32px 48px;
+  box-sizing: border-box;
+  background: #f4f7fb;
+}
+
+/* Layout utama: sidebar kiri + konten kanan */
+.admin-dashboard .admin-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  width: 100%;
+}
+
+/* Sidebar */
+.admin-dashboard .admin-sidebar {
+  position: sticky;
+  top: 24px;
+  min-width: 0;
+  padding: 22px 14px;
+  background: #18365c;
+  border: 1px solid #18365c;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(24, 54, 92, 0.12);
+  box-sizing: border-box;
+}
+
+/* Identitas INBAF di bagian atas sidebar */
+.admin-dashboard .admin-sidebar::before {
+  content: "INBAF";
+  display: block;
+  padding: 4px 12px 8px;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.admin-dashboard .admin-sidebar::after {
+  content: none;
+  display: block;
+  padding: 0 12px 22px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: #b9cbe0;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Daftar navigasi */
+.admin-dashboard .admin-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Setiap item menu */
+.admin-dashboard .admin-sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #c3d1e2;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+  box-sizing: border-box;
+}
+
+/* Nomor menu */
+.admin-dashboard .admin-sidebar-nav a span {
+  flex: 0 0 22px;
+  color: #8fa8c5;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Hover */
+.admin-dashboard .admin-sidebar-nav a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.admin-dashboard .admin-sidebar-nav a:hover span {
+  color: #ffffff;
+}
+
+/* Menu aktif */
+.admin-dashboard .admin-sidebar-nav a.active {
+  color: #ffffff;
+  background: #246fc3;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 #8fc5ff;
+}
+
+.admin-dashboard .admin-sidebar-nav a.active span {
+  color: #ffffff;
+}
+
+/* Area konten kanan */
+.admin-dashboard .admin-main {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Responsif: tablet */
+@media (max-width: 1000px) {
+  .admin-dashboard {
+    padding: 22px 20px 40px;
+  }
+
+  .admin-dashboard .admin-layout {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .admin-dashboard .admin-sidebar {
+    top: 16px;
+  }
+}
+
+/* Responsif: layar kecil */
+@media (max-width: 760px) {
+  .admin-dashboard .admin-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .admin-dashboard .admin-sidebar {
+    position: static;
+    padding: 18px 14px;
+  }
+
+  .admin-dashboard .admin-sidebar-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .admin-dashboard .admin-sidebar-nav a {
+    min-height: 40px;
+    padding: 9px 10px;
+  }
+}
+
+/* Responsif: ponsel */
+@media (max-width: 480px) {
+  .admin-dashboard {
+    padding: 14px 12px 30px;
+  }
+
+  .admin-dashboard .admin-sidebar-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* =====================================================
+   TAHAP 2: HEADER DAN KARTU STATISTIK
+   ===================================================== */
+
+/* Header sambutan administrator */
+.admin-dashboard .admin-main > .dash-head {
+  position: relative;
+  padding: 28px 30px;
+  margin: 0 0 22px;
+  background: #ffffff;
+  border: 1px solid #e2eaf4;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px rgba(24, 54, 92, 0.035);
+  box-sizing: border-box;
+}
+
+/* Label kecil di atas judul */
+.admin-dashboard .dash-head .eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: #246fc3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+/* Judul sambutan */
+.admin-dashboard .dash-head h2 {
+  margin: 0 0 9px;
+  color: #18365c;
+  font-size: 27px;
+  font-weight: 750;
+  line-height: 1.35;
+  letter-spacing: -0.45px;
+}
+
+/* Deskripsi header */
+.admin-dashboard .dash-head .lead {
+  margin: 0;
+  color: #74849a;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Empat kartu statistik */
+.admin-dashboard .admin-main > .stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0 0 26px;
+}
+
+/* Bentuk kartu */
+.admin-dashboard .stats > div {
+  position: relative;
+  min-width: 0;
+  min-height: 132px;
+  padding: 21px 20px;
+  background: #ffffff;
+  border: 1px solid #e2eaf4;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px rgba(24, 54, 92, 0.035);
+  box-sizing: border-box;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Efek hover kartu */
+.admin-dashboard .stats > div:hover {
+  border-color: #bcd3ee;
+  box-shadow: 0 7px 18px rgba(24, 54, 92, 0.075);
+  transform: translateY(-2px);
+}
+
+/* Label statistik */
+.admin-dashboard .stats > div > span {
+  display: block;
+  color: #718198;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+/* Angka statistik */
+.admin-dashboard .stats > div > b {
+  display: block;
+  margin: 14px 0 7px;
+  color: #18365c;
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+/* Keterangan kecil */
+.admin-dashboard .stats > div > small {
+  display: block;
+  color: #98a5b6;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  .admin-dashboard .admin-main > .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Ponsel */
+@media (max-width: 600px) {
+  .admin-dashboard .admin-main > .dash-head {
+    padding: 22px 20px;
+    margin-bottom: 18px;
+  }
+
+  .admin-dashboard .dash-head h2 {
+    font-size: 23px;
+  }
+
+  .admin-dashboard .admin-main > .stats {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .admin-dashboard .stats > div {
+    min-height: 118px;
+    padding: 17px 15px;
+  }
+
+  .admin-dashboard .stats > div > b {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-dashboard .admin-main > .stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* KOREKSI AKSEN BIRU EDMARK */
+
+/* Garis aksen biru pada kartu statistik */
+.admin-dashboard .stats > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #246fc3;
+  border-radius: 9px 9px 0 0;
+}
+
+/* Angka statistik menggunakan biru EduMark */
+.admin-dashboard .stats > div > b {
+  color: #246fc3;
+}
+
+/* Label header menggunakan biru EduMark */
+.admin-dashboard .dash-head .eyebrow {
+  color: #246fc3;
+}
+
+/* Aksen biru pada hover kartu */
+.admin-dashboard .stats > div:hover {
+  border-color: #246fc3;
+}
+
+
+/* Samakan ketebalan border hover dengan aksen atas kartu */
+.admin-dashboard .stats > div:hover {
+  border: 3px solid #246fc3;
+}
+
+
+/* =====================================================
+   TAHAP 3: PANEL, TABEL, FORM, DAN TOMBOL ADMIN
+   ===================================================== */
+
+/* Panel utama */
+.admin-dashboard .admin-main > .panel {
+  min-width: 0;
+  margin: 0 0 24px;
+  padding: 24px 26px;
+  background: #ffffff;
+  border: 1px solid #e2eaf4;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px rgba(24, 54, 92, 0.035);
+  box-sizing: border-box;
+}
+
+/* Judul dan toolbar panel */
+.admin-dashboard .panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-bottom: 17px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eaf0f7;
+}
+
+/* Judul panel */
+.admin-dashboard .panel-head h3 {
+  margin: 0;
+  color: #18365c;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.45;
+}
+
+/* Informasi tambahan di header panel */
+.admin-dashboard .panel-head > span {
+  color: #7b8ba1;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Paragraf dalam panel */
+.admin-dashboard .admin-main > .panel p {
+  color: #65758b;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* Area tabel yang dapat digulir */
+.admin-dashboard .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2eaf4;
+  border-radius: 7px;
+  background: #ffffff;
+}
+
+/* Tabel */
+.admin-dashboard .table-wrap table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+}
+
+/* Header tabel */
+.admin-dashboard .table-wrap th {
+  padding: 14px 16px;
+  color: #49617e;
+  background: #eaf2fc;
+  border-bottom: 1px solid #d8e5f5;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.55px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Isi tabel */
+.admin-dashboard .table-wrap td {
+  padding: 14px 16px;
+  color: #596b82;
+  border-bottom: 1px solid #edf2f8;
+  font-size: 12px;
+  line-height: 1.65;
+  vertical-align: middle;
+}
+
+/* Baris terakhir */
+.admin-dashboard .table-wrap tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Hover baris tabel */
+.admin-dashboard .table-wrap tbody tr {
+  transition: background 0.18s ease;
+}
+
+.admin-dashboard .table-wrap tbody tr:hover {
+  background: #f3f8fe;
+}
+
+/* Teks tebal tabel */
+.admin-dashboard .table-wrap td strong {
+  color: #18365c;
+  font-weight: 700;
+}
+
+/* Label status */
+.admin-dashboard .role-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border: 1px solid #cfe0f5;
+  border-radius: 5px;
+  background: #eaf2fc;
+  color: #246fc3;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Tombol di header panel */
+.admin-dashboard .panel-head button {
+  padding: 10px 15px;
+  border: 1px solid #246fc3;
+  border-radius: 5px;
+  background: #246fc3;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Hover tombol */
+.admin-dashboard .panel-head button:hover {
+  background: #1d5da5;
+  border-color: #1d5da5;
+  box-shadow: 0 3px 9px rgba(36, 111, 195, 0.18);
+}
+
+/* Dropdown panel */
+.admin-dashboard .panel-head select {
+  min-width: 150px;
+  max-width: 100%;
+  padding: 10px 32px 10px 12px;
+  border: 1px solid #d5e1ef;
+  border-radius: 5px;
+  background-color: #ffffff;
+  color: #344b68;
+  font-size: 11px;
+  outline: none;
+}
+
+/* Fokus dropdown */
+.admin-dashboard .panel-head select:focus {
+  border-color: #246fc3;
+  box-shadow: 0 0 0 3px rgba(36, 111, 195, 0.1);
+}
+
+/* Form: label */
+.admin-dashboard .admin-main label {
+  color: #405772;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+/* Form: input, select, textarea */
+.admin-dashboard .admin-main input,
+.admin-dashboard .admin-main select,
+.admin-dashboard .admin-main textarea {
+  max-width: 100%;
+  border: 1px solid #d5e1ef;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #344b68;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+/* Fokus input */
+.admin-dashboard .admin-main input:focus,
+.admin-dashboard .admin-main select:focus,
+.admin-dashboard .admin-main textarea:focus {
+  border-color: #246fc3;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(36, 111, 195, 0.1);
+}
+
+/* Tombol umum di area Admin */
+.admin-dashboard .admin-main button {
+  cursor: pointer;
+}
+
+/* Responsif panel */
+@media (max-width: 600px) {
+  .admin-dashboard .admin-main > .panel {
+    padding: 19px 16px;
+    margin-bottom: 18px;
+  }
+
+  .admin-dashboard .panel-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .admin-dashboard .panel-head h3 {
+    font-size: 16px;
+  }
+
+  .admin-dashboard .panel-head select {
+    width: 100%;
+  }
+}
+
+
+/* =====================================================
+   TAHAP 4: ANALITIK DAN PROGRESS BAR EDMARK
+   ===================================================== */
+
+/* Panel analitik */
+.admin-dashboard #admin-performance,
+.admin-dashboard #admin-cefr {
+  border-top: 3px solid #246fc3;
+}
+
+/* Judul panel analitik */
+.admin-dashboard #admin-performance .panel-head h3,
+.admin-dashboard #admin-cefr .panel-head h3 {
+  color: #18365c;
+}
+
+/* Progress bar - latar belakang */
+.admin-dashboard #admin-performance > div > div[style*="height: 14px"],
+.admin-dashboard #admin-cefr > div > div[style*="height: 12px"] {
+  background: #eaf2fc !important;
+  border-radius: 4px !important;
+}
+
+/* Progress bar - isi */
+.admin-dashboard #admin-performance div[style*="width:"][style*="height: 100%"],
+.admin-dashboard #admin-cefr div[style*="width:"][style*="height: 100%"] {
+  background: #246fc3 !important;
+  border-radius: 4px !important;
+}
+
+/* Label level dan persentase */
+.admin-dashboard #admin-performance strong,
+.admin-dashboard #admin-cefr strong {
+  color: #18365c;
+  font-size: 12px;
+}
+
+/* Persentase dan jumlah asesmen */
+.admin-dashboard #admin-performance span,
+.admin-dashboard #admin-cefr span {
+  color: #246fc3;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Tombol filter CEFR */
+.admin-dashboard #admin-cefr button {
+  border-radius: 5px !important;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+/* Panel analitik pada layar kecil */
+@media (max-width: 600px) {
+  .admin-dashboard #admin-performance,
+  .admin-dashboard #admin-cefr {
+    padding: 19px 16px;
+  }
+}
+
+
+/* =====================================================
+   TAHAP 5: KOMPOSISI DASHBOARD ADMIN
+   Header + Statistik + Analitik 2 kolom
+   ===================================================== */
+
+/* Area konten menggunakan grid */
+.admin-dashboard .admin-main {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  column-gap: 20px;
+  row-gap: 0;
+}
+
+/* Header dan statistik memenuhi dua kolom */
+.admin-dashboard .admin-main > .dash-head,
+.admin-dashboard .admin-main > .stats {
+  grid-column: 1 / -1;
+}
+
+/* Pesan error statistik tetap memenuhi lebar */
+.admin-dashboard .admin-main > .error {
+  grid-column: 1 / -1;
+}
+
+/* Semua panel manajemen tetap selebar konten */
+.admin-dashboard .admin-main > .panel {
+  grid-column: 1 / -1;
+}
+
+/* Dua panel analitik berdampingan */
+.admin-dashboard .admin-main > #admin-performance,
+.admin-dashboard .admin-main > #admin-cefr {
+  grid-column: auto;
+  min-width: 0;
+}
+
+/* Jarak panel analitik */
+.admin-dashboard .admin-main > #admin-performance,
+.admin-dashboard .admin-main > #admin-cefr {
+  margin-bottom: 24px;
+}
+
+/* Tablet dan ponsel: kembali satu kolom */
+@media (max-width: 900px) {
+  .admin-dashboard .admin-main {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .admin-dashboard .admin-main > #admin-performance,
+  .admin-dashboard .admin-main > #admin-cefr {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =========================================
+   STAGE 6 - ADMIN TABLE REFINEMENT
+   ========================================= */
+
+.admin-dashboard .admin-main .panel table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border: 1px solid #e2eaf4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.admin-dashboard .admin-main .panel table thead th {
+  background: #eaf2fc;
+  color: #18365c;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  padding: 14px 16px;
+  border-bottom: 1px solid #d7e4f5;
+  white-space: nowrap;
+}
+
+.admin-dashboard .admin-main .panel table tbody td {
+  padding: 13px 16px;
+  color: #475569;
+  font-size: 13px;
+  border-bottom: 1px solid #edf2f7;
+  vertical-align: middle;
+}
+
+.admin-dashboard .admin-main .panel table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-dashboard .admin-main .panel table tbody tr:hover {
+  background: #f5f9ff;
+}
+
+.admin-dashboard .admin-main .panel table tbody td strong {
+  color: #18365c;
+  font-weight: 600;
+}
+
+/* Tabel tetap dapat digulir pada layar sempit */
+.admin-dashboard .admin-main .panel {
+  min-width: 0;
+}
+
+.admin-dashboard .admin-main .panel table {
+  max-width: 100%;
+}
+
+/* =========================================
+   STAGE 7 - ADMIN TYPOGRAPHY & SPACING
+   ========================================= */
+
+/* Area konten utama */
+.admin-dashboard .admin-main {
+  color: #334155;
+}
+
+/* Judul halaman */
+.admin-dashboard .admin-main > .dash-head h1 {
+  color: #18365c;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+/* Deskripsi di bawah judul */
+.admin-dashboard .admin-main > .dash-head p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Judul setiap panel */
+.admin-dashboard .admin-main > .panel h2,
+.admin-dashboard .admin-main > .panel h3 {
+  color: #18365c;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Jarak isi panel */
+.admin-dashboard .admin-main > .panel {
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+/* Label dan teks pendukung */
+.admin-dashboard .admin-main .panel label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Teks sekunder */
+.admin-dashboard .admin-main .panel small {
+  color: #64748b;
+}
+
+/* Responsif untuk layar laptop kecil dan HP */
+@media (max-width: 900px) {
+  .admin-dashboard .admin-main > .dash-head h1 {
+    font-size: 24px;
+  }
+
+  .admin-dashboard .admin-main > .panel {
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+}
+
+/* =========================================
+   STAGE 9 - ADMIN SIDEBAR NAVIGATION
+   ========================================= */
+
+/* Area navigasi */
+.admin-dashboard .admin-sidebar-nav {
+  gap: 6px;
+}
+
+/* Semua menu sidebar */
+.admin-dashboard .admin-sidebar-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 11px 16px;
+  border-radius: 6px;
+  color: #dbe7f5;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    padding-left 0.18s ease;
+}
+
+/* Hover menu */
+.admin-dashboard .admin-sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  padding-left: 20px;
+}
+
+/* Menu aktif */
+.admin-dashboard .admin-sidebar-nav a.active {
+  background: #246fc3;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 #ffffff;
+}
+
+/* Fokus keyboard */
+.admin-dashboard .admin-sidebar-nav a:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Sidebar pada layar kecil */
+@media (max-width: 900px) {
+  .admin-dashboard .admin-sidebar-nav a {
+    min-height: 42px;
+    padding: 10px 13px;
+  }
+}
+
+/* =========================================
+   STAGE 10 - ANCHOR SCROLL POSITION
+   ========================================= */
+
+.admin-dashboard #admin-overview,
+.admin-dashboard #admin-performance,
+.admin-dashboard #admin-cefr,
+.admin-dashboard #admin-users,
+.admin-dashboard #admin-questions,
+.admin-dashboard #admin-monitoring,
+.admin-dashboard #admin-versions {
+  scroll-margin-top: 115px;
+}
+
+/* =========================================
+   STAGE 11 - ADMIN RESPONSIVE REFINEMENT
+   ========================================= */
+
+/* Tablet dan laptop kecil */
+@media (max-width: 900px) {
+  .admin-dashboard .admin-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-dashboard .admin-main > #admin-performance,
+  .admin-dashboard .admin-main > #admin-cefr {
+    grid-column: 1 / -1;
+  }
+
+  .admin-dashboard .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* HP */
+@media (max-width: 600px) {
+  .admin-dashboard .admin-layout {
+    gap: 14px;
+  }
+
+  .admin-dashboard .admin-main > .dash-head h1 {
+    font-size: 22px;
+  }
+
+  .admin-dashboard .stats {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .admin-dashboard .admin-main > .panel {
+    padding: 16px;
+  }
+
+  /* Tabel tidak memaksa seluruh halaman melebar */
+  .admin-dashboard .admin-main > .panel {
+    overflow-x: auto;
+  }
+
+  .admin-dashboard .admin-main > .panel table {
+    min-width: 520px;
+  }
+}
+
+/* =========================================
+   STAGE 12 - FINAL VISUAL POLISH
+   ========================================= */
+
+/* Konten Admin: permukaan bersih */
+.admin-dashboard .admin-main {
+  background: transparent;
+}
+
+/* Panel: bentuk lebih tegas, tidak terlalu membulat */
+.admin-dashboard .admin-main > .panel {
+  background: #ffffff;
+  border: 1px solid #e2eaf4;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(24, 54, 92, 0.04);
+}
+
+/* Hindari efek panel terlalu menonjol */
+.admin-dashboard .admin-main > .panel:hover {
+  box-shadow: 0 3px 12px rgba(24, 54, 92, 0.07);
+}
+
+/* Kartu statistik: konsisten dengan panel */
+.admin-dashboard .stats > div {
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(24, 54, 92, 0.04);
+}
+
+/* Header halaman */
+.admin-dashboard .admin-main > .dash-head {
+  border-bottom: 1px solid #e2eaf4;
+  padding-bottom: 20px;
+}
+
+/* Tombol Admin: bentuk lebih formal */
+.admin-dashboard .admin-main .panel button {
+  border-radius: 6px;
+}
+
+/* Input dan dropdown */
+.admin-dashboard .admin-main .panel input,
+.admin-dashboard .admin-main .panel select,
+.admin-dashboard .admin-main .panel textarea {
+  border-radius: 6px;
+  border-color: #d5e0ed;
+}
+
+/* Fokus input tetap jelas */
+.admin-dashboard .admin-main .panel input:focus,
+.admin-dashboard .admin-main .panel select:focus,
+.admin-dashboard .admin-main .panel textarea:focus {
+  border-color: #246fc3;
+  outline: 2px solid rgba(36, 111, 195, 0.12);
+  outline-offset: 1px;
+}
+
+/* =========================================
+   STAGE 13 - SIDEBAR MENU NUMBERING
+   ========================================= */
+
+.admin-dashboard .admin-sidebar-nav a span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 26px;
+  width: 26px;
+  margin-right: 10px;
+  color: #9db9d8;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3px;
+}
+
+.admin-dashboard .admin-sidebar-nav a.active span {
+  color: #ffffff;
+}
+
+.admin-dashboard .admin-sidebar-nav a:hover span {
+  color: #ffffff;
+}
+
+/* =========================================
+   STAGE 14 - ADMIN PANEL HEADINGS
+   ========================================= */
+
+.admin-dashboard .admin-main .panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e6edf5;
+}
+
+/* Judul panel */
+.admin-dashboard .admin-main .panel-head h3 {
+  margin: 0;
+  color: #18365c;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+/* Keterangan panel */
+.admin-dashboard .admin-main .panel-head span {
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Panel pada layar kecil */
+@media (max-width: 600px) {
+  .admin-dashboard .admin-main .panel-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 18px;
+  }
+
+  .admin-dashboard .admin-main .panel-head h3 {
+    font-size: 16px;
+  }
+}
+
+/* =========================================
+   STAGE 15 - ADMIN ACTION BUTTONS
+   ========================================= */
+
+/* Tombol utama: Tambah Soal dan aksi utama */
+.admin-dashboard .admin-main .panel button {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+/* Hover tombol */
+.admin-dashboard .admin-main .panel button:hover {
+  box-shadow: 0 2px 6px rgba(24, 54, 92, 0.12);
+}
+
+/* Fokus keyboard */
+.admin-dashboard .admin-main .panel button:focus-visible {
+  outline: 2px solid #246fc3;
+  outline-offset: 2px;
+}
+
+/* Dropdown versi soal */
+.admin-dashboard #admin-questions .panel-head select {
+  min-height: 36px;
+  padding: 7px 12px;
+  background: #ffffff;
+  color: #18365c;
+  border: 1px solid #d5e0ed;
+  border-radius: 6px;
+  font-size: 13px;
+}
